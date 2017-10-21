@@ -155,6 +155,34 @@ Apacheをインストール
 
 </dir>
 
+PHPをインストール
+
+<dir>
+
+`yum install php`
+
+</dir>
+
+ワードプレスをダウンロード
+
+<dir>
+
+`cd /var/www/html`
+
+`wget https://ja.wordpress.org/latest-ja.tar.gz`
+
+`tar xvzf latest-ja.tar.gz`
+
+`rm latest-ja.tar.gz`
+
+</dir>
+
+ここでエラーが発生（　＾ω＾）・・・
+
+
+
+
+
 
 
 </dir>
