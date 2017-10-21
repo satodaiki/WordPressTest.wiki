@@ -31,7 +31,7 @@ CentOS7.4にインストールするパッケージ
 
 <br>
 
-### 環境構築の手順
+### 環境構築の手順（大雑把）
 
 <br>
 
@@ -61,11 +61,105 @@ CentOS7.4にインストールするパッケージ
 
 <b>※4 - 5は時間取る可能性あり？
 
+<br>
 
+### 具体的な手順について（逐次更新）
+
+<br>
+
+0. CentOSのインストール
+
+<dir>
+
+Vagrantのインストールは各自調べてね
+
+CentOSはVagrantコマンドを使ってインストールしました
+
+<dir>
+
+`vagrant box add bento/centos-7.4`
+
+`vagrant init bento/centos-7.4`
+
+`vagrant up`
+
+</dir>
+
+インストールしたディレクトリにあるVagrantfileを編集する
+
+<dir>
+
+`vi Vagrantfile`
+
+</dir>
+
+Vagrantfileの31行目のコメントアウトを消す←じゃないとSSHで接続できない
+
+<dir>
+
+`config.vm.network "public_network", ip:"192.168.33.10"`
+
+</dir>
+
+sshでログイン
+
+<dir>
+
+`ssh vagrant@192.168.33.10`
+
+</dir>
+
+管理者権限に変更
+
+<dir>
+
+`sudo su -`
+
+</dir>
+
+とりあえずyum updateしとこうね
+
+<dir>
+
+`yum update`
+
+</dir>
+
+アップグレードもした
+
+<dir>
+
+`yum upgrade`
+
+</dir>
+
+</dir>
+
+1. XAMP環境の構築
+
+<dir>
+
+Apacheをインストール
+
+<dir>
+
+`yum install httpd`
+
+</dir>
+
+
+
+</dir>
 
 <br>
 
 ### 参考URL
+
+<br>
+
+vagrantコマンド一覧
+
+> https://qiita.com/htano/items/0c2ebde44e3fc92b223a
 
 WordPressインストールメモ（CentOS）| あぱーブログ
 
