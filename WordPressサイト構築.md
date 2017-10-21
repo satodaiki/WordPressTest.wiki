@@ -21,7 +21,7 @@ WordPressのサイト構築しまーーーす
 仮想環境の構築に使用したツール
 * Vagrant、Virtual Box
 
-VagrantにのっけたOS
+Virtual BoxにのっけたOS
 * CentOS7.4
 
 CentOS7.4にインストールするパッケージ
