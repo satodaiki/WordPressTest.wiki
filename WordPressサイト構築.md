@@ -235,32 +235,109 @@ yumのパッケージリストにはMariaDBが入っていることを確認
 
 とりあえずMariaDB関係のパッケージは以下の通り
 
-> `[root@localhost lib]# yum list | grep mariadb`
+```
+[root@localhost lib]# yum list | grep mariadb
+mariadb-libs.x86_64                         1:5.5.56-2.el7             @anaconda
+mariadb.x86_64                              1:5.5.56-2.el7             base     
+mariadb-bench.x86_64                        1:5.5.56-2.el7             base     
+mariadb-devel.i686                          1:5.5.56-2.el7             base     
+mariadb-devel.x86_64                        1:5.5.56-2.el7             base     
+mariadb-embedded.i686                       1:5.5.56-2.el7             base     
+mariadb-embedded.x86_64                     1:5.5.56-2.el7             base     
+mariadb-embedded-devel.i686                 1:5.5.56-2.el7             base     
+mariadb-embedded-devel.x86_64               1:5.5.56-2.el7             base     
+mariadb-libs.i686                           1:5.5.56-2.el7             base     
+mariadb-server.x86_64                       1:5.5.56-2.el7             base     
+mariadb-test.x86_64                         1:5.5.56-2.el7             base
+```
 
-> `mariadb-libs.x86_64                         1:5.5.56-2.el7             @anaconda`
+クライアントライブラリ入れればすぐ動きそうなのでMariaDBで構築することを決定〜
 
-> `mariadb.x86_64                              1:5.5.56-2.el7             base     `
+MariaDBのパッケージリリース元のPGPキーがないとエラーを吐くようなので（参考URLを参照）、インストール
 
-> `mariadb-bench.x86_64                        1:5.5.56-2.el7             base     `
+<dir>
 
-> `mariadb-devel.i686                          1:5.5.56-2.el7             base     `
+`rpm --import https://yum.mariadb.org/RPM-GPG-KEY-MariaDB`
 
-> `mariadb-devel.x86_64                        1:5.5.56-2.el7             base     `
+</dir>
 
-> `mariadb-embedded.i686                       1:5.5.56-2.el7             base     `
+リポジトリの設定を作成
 
-> `mariadb-embedded.x86_64                     1:5.5.56-2.el7             base     `
+<dir>
 
-> `mariadb-embedded-devel.i686                 1:5.5.56-2.el7             base     `
+`vi /etc/yum.repos.d/mariadb.repo`
 
-> `mariadb-embedded-devel.x86_64               1:5.5.56-2.el7             base     `
+```ruby:qiita.repo
+[mariadb]
+name = MariaDB
+baseurl = http://yum.mariadb.org/10.0.19/centos6-x86/
+gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+gpgcheck=1
+enabled=1
+```
 
-> `mariadb-libs.i686                           1:5.5.56-2.el7             base     `
+yumでクライアントライブラリをインストーール
 
-> `mariadb-server.x86_64                       1:5.5.56-2.el7             base     `
+`yum install MariaDB-client`
 
-> `mariadb-test.x86_64                         1:5.5.56-2.el7             base`
+</dir>
 
+### またつまづいた
+
+<dir>
+
+なんかyumがすげー怒ってる
+
+```
+[root@localhost lib]# yum install MariaDB-client
+Loaded plugins: fastestmirror
+base                                                                                                                                                                                                                   | 3.6 kB  00:00:00     
+extras                                                                                                                                                                                                                 | 3.4 kB  00:00:00     
+http://yum.mariadb.org/10.0.19/centos6-x86/repodata/repomd.xml: [Errno 14] HTTP Error 404 - Not Found
+Trying other mirror.
+To address this issue please refer to the below knowledge base article 
+
+https://access.redhat.com/articles/1320623
+
+If above article doesn't help to resolve this issue please create a bug on https://bugs.centos.org/
+
+
+
+ One of the configured repositories failed (MariaDB),
+ and yum doesn't have enough cached data to continue. At this point the only
+ safe thing yum can do is fail. There are a few ways to work "fix" this:
+
+     1. Contact the upstream for the repository and get them to fix the problem.
+
+     2. Reconfigure the baseurl/etc. for the repository, to point to a working
+        upstream. This is most often useful if you are using a newer
+        distribution release than is supported by the repository (and the
+        packages for the previous distribution release still work).
+
+     3. Run the command with the repository temporarily disabled
+            yum --disablerepo=mariadb ...
+
+     4. Disable the repository permanently, so yum won't use it by default. Yum
+        will then just ignore the repository until you permanently enable it
+        again or use --enablerepo for temporary usage:
+
+            yum-config-manager --disable mariadb
+        or
+            subscription-manager repos --disable=mariadb
+
+     5. Configure the failing repository to be skipped, if it is unavailable.
+        Note that yum will try to contact the repo. when it runs most commands,
+        so will have to try and fail each time (and thus. yum will be be much
+        slower). If it is a very temporary problem though, this is often a nice
+        compromise:
+
+            yum-config-manager --save --setopt=mariadb.skip_if_unavailable=true
+
+failure: repodata/repomd.xml from mariadb: [Errno 256] No more mirrors to try.
+http://yum.mariadb.org/10.0.19/centos6-x86/repodata/repomd.xml: [Errno 14] HTTP Error 404 - Not Found
+```
+
+</dir>
 
 </dir>
 
@@ -289,3 +366,11 @@ CentOS 7 に MySQL 5.7 を yum インストールして初期設定までやっ�
 MariaDB - クライアントライブラリ
 
 > https://mariadb.com/kb/ja/client-libraries/
+
+インストールするRPMパッケージの検証
+
+> https://qiita.com/kkojima0127/items/8e5956299e6b89656e82
+
+CentOSにMariaDB最新をyumインストール
+
+> https://qiita.com/youforce/items/d261c04ea015af8ac387
