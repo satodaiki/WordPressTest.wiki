@@ -235,19 +235,31 @@ yumのパッケージリストにはMariaDBが入っていることを確認
 
 とりあえずMariaDB関係のパッケージは以下の通り
 
-`[root@localhost lib]# yum list | grep mariadb`
-`mariadb-libs.x86_64                         1:5.5.56-2.el7             @anaconda`
-`mariadb.x86_64                              1:5.5.56-2.el7             base     `
-`mariadb-bench.x86_64                        1:5.5.56-2.el7             base     `
-`mariadb-devel.i686                          1:5.5.56-2.el7             base     `
-`mariadb-devel.x86_64                        1:5.5.56-2.el7             base     `
-`mariadb-embedded.i686                       1:5.5.56-2.el7             base     `
-`mariadb-embedded.x86_64                     1:5.5.56-2.el7             base     `
-`mariadb-embedded-devel.i686                 1:5.5.56-2.el7             base     `
-`mariadb-embedded-devel.x86_64               1:5.5.56-2.el7             base     `
-`mariadb-libs.i686                           1:5.5.56-2.el7             base     `
-`mariadb-server.x86_64                       1:5.5.56-2.el7             base     `
-`mariadb-test.x86_64                         1:5.5.56-2.el7             base`
+> `[root@localhost lib]# yum list | grep mariadb`
+
+> `mariadb-libs.x86_64                         1:5.5.56-2.el7             @anaconda`
+
+> `mariadb.x86_64                              1:5.5.56-2.el7             base     `
+
+> `mariadb-bench.x86_64                        1:5.5.56-2.el7             base     `
+
+> `mariadb-devel.i686                          1:5.5.56-2.el7             base     `
+
+> `mariadb-devel.x86_64                        1:5.5.56-2.el7             base     `
+
+> `mariadb-embedded.i686                       1:5.5.56-2.el7             base     `
+
+> `mariadb-embedded.x86_64                     1:5.5.56-2.el7             base     `
+
+> `mariadb-embedded-devel.i686                 1:5.5.56-2.el7             base     `
+
+> `mariadb-embedded-devel.x86_64               1:5.5.56-2.el7             base     `
+
+> `mariadb-libs.i686                           1:5.5.56-2.el7             base     `
+
+> `mariadb-server.x86_64                       1:5.5.56-2.el7             base     `
+
+> `mariadb-test.x86_64                         1:5.5.56-2.el7             base`
 
 
 </dir>
