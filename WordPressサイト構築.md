@@ -203,10 +203,51 @@ PHPをインストール
 
 単にPHPインストールするだけじゃ駄目なんだね
 
-調査の結果、1.の時点でMYSQLもPHP-MYSQLもインストールしていないことが原因なことが発覚
-
 DBはMariaDBデフォルトであるしいけるっしょとか思ってた自分を恥じました（泣）
 
+</dir>
+
+<br>
+
+### ちょっと詰まった
+
+<br>
+
+<dir>
+
+**つーかMariaDBがデフォルトで本当に入っているのか？**
+
+yumのパッケージリストにはMariaDBが入っていることを確認
+
+しかしMySQLのコマンドを打っても反応なし
+
+これはどうゆうこと？？？
+
+**クライアントライブラリをインストールしていないからでした**
+
+なるほどな（　＾ω＾）・・・
+
+</dir>
+
+### 作業に戻るよ
+
+<dir>
+
+とりあえずMariaDB関係のパッケージは以下の通り
+
+`[root@localhost lib]# yum list | grep mariadb`
+`mariadb-libs.x86_64                         1:5.5.56-2.el7             @anaconda`
+`mariadb.x86_64                              1:5.5.56-2.el7             base     `
+`mariadb-bench.x86_64                        1:5.5.56-2.el7             base     `
+`mariadb-devel.i686                          1:5.5.56-2.el7             base     `
+`mariadb-devel.x86_64                        1:5.5.56-2.el7             base     `
+`mariadb-embedded.i686                       1:5.5.56-2.el7             base     `
+`mariadb-embedded.x86_64                     1:5.5.56-2.el7             base     `
+`mariadb-embedded-devel.i686                 1:5.5.56-2.el7             base     `
+`mariadb-embedded-devel.x86_64               1:5.5.56-2.el7             base     `
+`mariadb-libs.i686                           1:5.5.56-2.el7             base     `
+`mariadb-server.x86_64                       1:5.5.56-2.el7             base     `
+`mariadb-test.x86_64                         1:5.5.56-2.el7             base`
 
 
 </dir>
@@ -229,3 +270,10 @@ CentOSにWordPressをインストール - Qiita
 
 > https://qiita.com/yyuuiikk/items/bd2b2a648b5d19002c1b
 
+CentOS 7 に MySQL 5.7 を yum インストールして初期設定までやってみた
+
+> http://enomotodev.hatenablog.com/entry/2016/09/01/225200
+
+MariaDB - クライアントライブラリ
+
+> https://mariadb.com/kb/ja/client-libraries/
