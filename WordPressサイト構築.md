@@ -339,6 +339,23 @@ failure: repodata/repomd.xml from mariadb: [Errno 256] No more mirrors to try.
 http://yum.mariadb.org/10.0.19/centos6-x86/repodata/repomd.xml: [Errno 14] HTTP Error 404 - Not Found
 ```
 
+調べたらなんかMariaDB.repoのbaseurlがあかんかったらしい
+
+```
+[mariadb]
+name = MariaDB
+baseurl = http://yum.mariadb.org/10.1/centos7-amd64
+gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+gpgcheck=1
+enabled=1
+```
+
+これで解決！！
+
+ほんでこっからmysqlでログインしようとしてもできない（　＾ω＾）・・・
+
+
+
 </dir>
 
 </dir>
