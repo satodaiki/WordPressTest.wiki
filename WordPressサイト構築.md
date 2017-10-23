@@ -350,11 +350,221 @@ gpgcheck=1
 enabled=1
 ```
 
-これで解決！！
+これでクライアントライブラリのインストール完了！！
 
 ほんでこっからmysqlでログインしようとしてもできない（　＾ω＾）・・・
 
+`mysql -u root -p`
 
+↑↑このコマンドで普通ログインできるよね？ねぇ？↑↑
+
+とりあえずサーバーライブラリをインストールしていないことが原因なのでは？と考えてサーバーライブラリをインストール
+
+`yum install MariaDB-server`
+
+後追いで開発ライブラリもインストール
+
+`yum install MariaDB-devel`
+
+もっかいログインしようとしても駄目ですねー
+
+エラー↓
+
+`ERROR 2002 (HY000): Can't connect to local MySQL server through socket '/var/lib/mysql/mysql.sock' (2 "No such file or directory")`
+
+これはrootユーザーが存在していないのでは？
+
+調べたらmysqlが立ち上がってなかった（　＾ω＾）・・・
+
+そら繋げんわってことで以下のコマンドでmysqlを起動
+
+`/etc/init.d/mysql start`
+
+起動完了！！
+
+これでログインできる！！！
+
+と思ってログインしようとしたらまたエラーが（　＾ω＾）・・・
+
+`ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: YES)`
+
+deniedってことは認証エラー？？
+
+やっぱりパスワードの設定してないのは間違ってなかったみたいだ
+
+とりあえず以下のコマンドでmysqlを止めます
+
+`/etc/init.d/mysql stop`
+
+よしこれで何するんだーって思って調べたらなんか初回ログインは
+
+`mysql`
+
+これだけでいいっぽい、なるほどなーーって思ってもっかい起動してこのコマンド叩いたらログインできた
+
+んでユーザーの設定もこっからするらしい
+
+ってことでユーザーの設定
+
+mysqlデータベースのuserテーブルがユーザー情報のあるテーブルみたいなので、とりあえずその中の情報を見ます
+
+```
+MariaDB [mysql]> use mysql
+Database changed
+MariaDB [mysql]> show tables;
++---------------------------+
+| Tables_in_mysql           |
++---------------------------+
+| column_stats              |
+| columns_priv              |
+| db                        |
+| event                     |
+| func                      |
+| general_log               |
+| gtid_slave_pos            |
+| help_category             |
+| help_keyword              |
+| help_relation             |
+| help_topic                |
+| host                      |
+| index_stats               |
+| innodb_index_stats        |
+| innodb_table_stats        |
+| plugin                    |
+| proc                      |
+| procs_priv                |
+| proxies_priv              |
+| roles_mapping             |
+| servers                   |
+| slow_log                  |
+| table_stats               |
+| tables_priv               |
+| time_zone                 |
+| time_zone_leap_second     |
+| time_zone_name            |
+| time_zone_transition      |
+| time_zone_transition_type |
+| user                      |
++---------------------------+
+30 rows in set (0.00 sec)
+
+MariaDB [mysql]> select User,Password from user;
++------+----------+
+| User | Password |
++------+----------+
+| root |          |
+| root |          |
+| root |          |
+| root |          |
+|      |          |
+|      |          |
++------+----------+
+6 rows in set (0.00 sec)
+```
+
+おお、、、パスワードの設定なんもしてねぇ（　＾ω＾）・・・
+
+ちなみに、ユーザー名一緒やんって思ったら
+
+```
+MariaDB [mysql]> select host,user,password from user;
++-----------------------+------+----------+
+| host                  | user | password |
++-----------------------+------+----------+
+| localhost             | root |          |
+| localhost.localdomain | root |          |
+| 127.0.0.1             | root |          |
+| ::1                   | root |          |
+| localhost             |      |          |
+| localhost.localdomain |      |          |
++-----------------------+------+----------+
+6 rows in set (0.00 sec)
+
+```
+
+それぞれホストがちがうねん
+
+そういうわけで（どうゆうわけだ）ので、パスワードの設定しますん
+
+あとで必要なlocalhostのユーザー以外は消すとして、今はlocalhostのrootユーザーのパスワードをUPDATE分で更新します
+
+`UPDATE user SET Password=PASSWORD('ここに設定するパスワードを入れるよ') WHERE User='root' AND Host='localhost';`
+
+これでおっけー！なはず！
+
+一旦ログアウトして再度rootでログインしてみます
+
+`mysql -u root -p`
+
+あれ？？やっぱログインできない（　＾ω＾）・・・
+
+調べたらセーフモードでmysqlを実行していないからっぽい？？
+
+一旦mysqlを終了し、セーフモードで立ち上げます。
+
+セーフモードの立ち上げコマンド↓
+
+`mysqld_safe --skip-grant-tables`
+
+実行結果
+
+```
+[root@localhost init.d]# mysqld_safe --skip-grant-tables
+171023 16:50:21 mysqld_safe Logging to '/var/lib/mysql/localhost.localdomain.err'.
+171023 16:50:21 mysqld_safe Starting mysqld daemon with databases from /var/lib/mysql
+```
+
+セーフモードで実行できてるね、うん。
+
+で、さっきと同じようにmysqlでログインして、rootのパスワードを変更したら再起動してもっかいログインします
+
+うん、ログインできないね
+
+というかセーフモードで立ち上がってるのかこれは（　＾ω＾）・・・と不安になったので、さっき何も考えずに打ち込んだコマンドについて調べました↓これ
+
+`mysqld_safe`
+
+調べたらセーフモードで立ち上がってるわけじゃなく、このコマンド自体はmysqlサーバーを起動する度に実行されているようですね
+
+重要なのはそのあとに付けてたオプションの方
+
+`--skip-grant-tables`
+
+英文をちゃんと見れば分かるけど、セーフモードで立ち上げとかじゃなく、単に権限を無視して立ち上げるために必要なコマンドらしい
+
+そしてこのコマンドはコンフィグファイルに書き込んで実行するらしい
+
+コンフィグファイルは/etc/my.cnfなので、これに
+
+```
+[mysqld]
+
+skip-grant-tables
+```
+
+の文言を追加して、再起動
+
+`systemctl restart mysqld.service`
+
+あと、一つさっきと変えたのはpasswordを入れるカラム名
+
+`UPDATE user SET authentication_string=password('新規パスワード') WHERE user='root';`
+
+`password`の列を変えてたけど今回は`authentication_string`にしてみた
+
+あとはUPDATE文の実行後に
+
+`flush privileges;`
+
+で変更を適用するようにした
+
+my.cnfのskip-grant-tablesをコメントアウトして、再起動
+
+それでもログインできなかったから、むかついてlocalhost以外のユーザーのパスワード列と権限列全部`password('新規パスワード')`にしてどうなるか試す
+
+ログインできましたー
+
+## 次行くよ
 
 </dir>
 
@@ -393,3 +603,15 @@ MariaDB - クライアントライブラリ
 CentOSにMariaDB最新をyumインストール
 
 > https://qiita.com/youforce/items/d261c04ea015af8ac387
+
+MySQLにログインしようとすると「ERROR 2002 (HY000): Can’t connect to local MySQL server through socket ‘/var/lib/mysql/mysql.sock’ (2)」というエラーが出力される
+
+> https://blog.kujira-station.com/201508311834
+
+Mysqlのパスワードの初期化方法
+
+> http://appstars.jp/archive/49
+
+MySQL 5.7でrootユーザのパスワードを再設定
+
+> https://qiita.com/ksugawara61/items/d8d69b7d57a3afcef980
