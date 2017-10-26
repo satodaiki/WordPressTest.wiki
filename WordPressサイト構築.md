@@ -604,6 +604,8 @@ MariaDB [mysql]> select host,user,password,authentication_string from user;
 
 でけたーーーー
 
+![画像の説明](wiki/images/wordpress_initial.png)
+
 </dir>
 
 </dir>
